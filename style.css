@@ -1,0 +1,164 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body{
+    width: 100%;
+    height: 100%;
+}
+
+body{
+    margin: 0;
+    background: linear-gradient(to bottom, #0d0c31, #0c0d0e);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game{
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    width: min(100%, 1200px);
+}
+
+.fields{
+    --board-size: clamp(260px, 60vw, 900px);
+    --cell-size: calc(var(--board-size) / 3);
+    background-color: aquamarine;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0;
+    width: var(--board-size);
+    aspect-ratio: 1 / 1;
+    justify-content: center;
+    text-align: center;
+}
+
+.field{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--cell-size) * 0.65);
+    line-height: 1;
+    font-weight: 700;
+    border-color: rgb(158, 36, 36);
+    border-width: 5px;      
+    border-style: solid;
+    background-color: rgb(21, 31, 31);
+    color: bisque;
+}
+.menu{
+    border: 3px solid black;
+    border-radius: 20px;
+    background: linear-gradient(to bottom, #863333, #3f0202);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.menu h1{
+    margin: 0;
+    padding: 20px;
+    font-weight: 700;
+    font-size: 25px;
+    line-height: 1.2;
+}
+.menu button{
+    width: 100%;
+    padding: 15px;
+    font-size: 20px;
+    background-color: rgb(78, 9, 9);
+    border: 2px solid rgb(19, 15, 15);
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.buttons{
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+.players{
+    font-size: 20px;
+    color: white;
+    justify-content: center;
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+.player{
+    border: 2px solid rgb(19, 15, 15);
+    background-color: rgb(78, 9, 9);
+    padding: 10px;
+    border-radius: 20px;
+    width: min(100%, 220px);
+    text-align: center;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    opacity: 0.45;
+    box-shadow: none;
+}
+
+.player.active{
+    opacity: 1;
+    transform: scale(1.03);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+    background-color: rgb(140, 35, 35);
+}
+
+.player.inactive{
+    opacity: 0.35;
+}
+
+@media (max-width: 900px) {
+    .game {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .menu,
+    .players {
+        width: 100%;
+    }
+
+    .players {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .player {
+        flex: 1 1 160px;
+        width: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .game {
+        gap: 16px;
+    }
+
+    .fields {
+        --board-size: min(92vw, 420px);
+        width: var(--board-size);
+    }
+
+    .menu h1 {
+        font-size: 22px;
+    }
+
+    .menu button {
+        font-size: 18px;
+    }
+}
